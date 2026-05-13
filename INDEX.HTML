@@ -1,0 +1,263 @@
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARZ24 · Revista de Motor</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&amp;family=Public+Sans:wght@400;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #0a0c10;       
+            --bg-card: #1a1d23;       
+            --bg-nav: #121418;       
+            --ink: #ffffff;           
+            --muted: #a0a5ad;         
+            --blue: #3b82f6;          
+            --line: rgba(255, 255, 255, 0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Public Sans', sans-serif; 
+            background-color: var(--bg-body); 
+            color: var(--ink); 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header { 
+            background: var(--bg-nav); 
+            padding: 20px 5%; 
+            border-bottom: 1px solid var(--line); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+
+        .brand { font-family: 'Oswald', sans-serif; font-size: 2rem; letter-spacing: 1px; }
+        .brand span { color: var(--blue); }
+        
+        nav, .footer-nav { 
+            background: var(--bg-nav); 
+            padding: 10px 5%; 
+            display: flex; 
+            gap: 15px; 
+            overflow-x: auto; 
+            border-bottom: 2px solid var(--blue);
+            white-space: nowrap;
+        }
+
+        nav { position: sticky; top: 0; z-index: 1000; }
+
+        .nav-link { 
+            font-family: 'IBM Plex Mono', monospace; 
+            font-size: 0.7rem; 
+            color: var(--muted); 
+            text-decoration: none; 
+            text-transform: uppercase;
+            padding: 5px 10px;
+            transition: 0.3s;
+        }
+        .nav-link:hover { color: var(--blue); }
+
+        /* REPRODUCTOR SUPERIOR */
+        .hero-player-container {
+            width: 100%;
+            background: #000;
+            line-height: 0;
+        }
+
+        .video-responsive {
+            position: relative;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            aspect-ratio: 16 / 9;
+        }
+
+        #player { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        /* GRID DE 9 RECUADROS */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--blue); }
+        
+        .card-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--blue);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .card h3 { font-family: 'Oswald', sans-serif; margin-bottom: 12px; font-size: 1.3rem; }
+        .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 15px; flex-grow: 1; }
+        
+        .card-author {
+            font-size: 0.7rem;
+            border-top: 1px solid var(--line);
+            padding-top: 10px;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        footer { margin-top: 40px; }
+        .footer-bottom { padding: 20px; text-align: center; font-size: 0.7rem; color: var(--muted); opacity: 0.5; }
+
+        ::-webkit-scrollbar { height: 4px; width: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--blue); }
+    </style>
+
+
+
+<header>
+    <div class="brand">CARZ<span>24</span></div>
+    <div style="font-family: 'IBM Plex Mono'; font-size: 0.6rem; color: var(--blue);">GRID 3x3 COMPLETO</div>
+</header>
+
+<nav>
+    <a href="/category/novedades" class="nav-link">Novedades</a>
+    <a href="/category/electricos" class="nav-link">Eléctricos</a>
+    <a href="/category/hyper-cars" class="nav-link">Hyper Cars</a>
+    <a href="/category/coches-clasicos" class="nav-link">Coches Clásicos</a>
+    <a href="/category/caravanas" class="nav-link">Caravanas</a>
+    <a href="/category/concept-cars" class="nav-link">Concept Cars</a>
+    <a href="/category/mecanica" class="nav-link">Mecánica</a>
+    <a href="/contacto" class="nav-link">Contacto</a>
+    <a href="/redes" class="nav-link">Redes</a>
+</nav>
+
+<section class="hero-player-container">
+    <div class="video-responsive">
+        <div id="player"></div>
+    </div>
+</section>
+
+<main class="content-grid">
+    <a href="/category/novedades" class="card">
+        <div class="card-tag">Actualidad</div>
+        <h3>Últimas Novedades</h3>
+        <p>Análisis de lanzamientos con enfoque en el mercado español.</p>
+        <div class="card-author">Por Jose Luis Urios</div>
+    </a>
+
+    <a href="/category/electricos" class="card">
+        <div class="card-tag">Movilidad</div>
+        <h3>Vehículos Eléctricos</h3>
+        <p>Modelos de producción y movilidad eléctrica europea.</p>
+        <div class="card-author">Por Ángela Sánchez</div>
+    </a>
+
+    <a href="/category/hyper-cars" class="card">
+        <div class="card-tag">Exclusivo</div>
+        <h3>Hyper Cars</h3>
+        <p>Superdeportivos y modelos que desafían la ingeniería.</p>
+        <div class="card-author">Por Jose Luis Urios</div>
+    </a>
+
+    <a href="/category/coches-clasicos" class="card">
+        <div class="card-tag">Histórico</div>
+        <h3>Coches Clásicos</h3>
+        <p>Vehículos históricos y clásicos populares contrastados.</p>
+        <div class="card-author">Por Salvador Tores (Boro)</div>
+    </a>
+
+    <a href="/category/caravanas" class="card">
+        <div class="card-tag">Caravaning</div>
+        <h3>Caravanas y Campers</h3>
+        <p>Furgonetas y campers bajo una perspectiva pragmática.</p>
+        <div class="card-author">Por Ana María Polit</div>
+    </a>
+
+    <a href="/category/concept-cars" class="card">
+        <div class="card-tag">Prototipos</div>
+        <h3>Concept Cars</h3>
+        <p>Ejercicios de diseño y tecnología de futuro.</p>
+        <div class="card-author">Por Ángela Sánchez</div>
+    </a>
+
+    <a href="/category/mecanica" class="card">
+        <div class="card-tag">Taller</div>
+        <h3>Mecánica y DIY</h3>
+        <p>Averías, llamadas a revisión y guías técnicas.</p>
+        <div class="card-author">Por Alejo Carreño</div>
+    </a>
+
+    <a href="/contacto" class="card">
+        <div class="card-tag">Corporativo</div>
+        <h3>Contacto Editorial</h3>
+        <p>Canal directo para filtraciones, consultas y soporte técnico.</p>
+        <div class="card-author">Equipo Carz24</div>
+    </a>
+
+    <a href="/redes" class="card">
+        <div class="card-tag">Social</div>
+        <h3>Nuestros Canales</h3>
+        <p>Comunidad, contenido exclusivo y seguimiento en redes.</p>
+        <div class="card-author">Social Media Team</div>
+    </a>
+</main>
+
+<footer>
+    <div class="footer-nav">
+        <a href="/category/novedades" class="nav-link">Novedades</a>
+        <a href="/category/electricos" class="nav-link">Eléctricos</a>
+        <a href="/category/hyper-cars" class="nav-link">Hyper Cars</a>
+        <a href="/category/coches-clasicos" class="nav-link">Coches Clásicos</a>
+        <a href="/category/caravanas" class="nav-link">Caravanas</a>
+        <a href="/category/concept-cars" class="nav-link">Concept Cars</a>
+        <a href="/category/mecanica" class="nav-link">Mecánica</a>
+        <a href="/contacto" class="nav-link">Contacto</a>
+        <a href="/redes" class="nav-link">Redes</a>
+    </div>
+    <div class="footer-bottom">
+        CARZ24 · Rigurosidad Técnica y Activos Digitales
+    </div>
+</footer>
+
+<script>
+    /* Lógica de reproducción dinámica */
+    const allPlaylists = ["PL4lulvjuVTQH83IaeZGtWgVA4zfxYMHJK", "PL4lulvjuVTQGuMfddTEt9D3m_RN9de0so", "PL4lulvjuVTQEkRNYoVCNGjP9GSJaPy0LH", "PL4lulvjuVTQGY5qig7NvcHKxpp8TbfGZQ"];
+    function getUniquePlaylist() {
+        let viewed = JSON.parse(localStorage.getItem('carz24_history') || "[]");
+        let available = allPlaylists.filter(id => !viewed.includes(id));
+        if (available.length === 0) { viewed = []; available = allPlaylists; }
+        const selected = available[Math.floor(Math.random() * available.length)];
+        viewed.push(selected);
+        localStorage.setItem('carz24_history', JSON.stringify(viewed));
+        return selected;
+    }
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    let player;
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            playerVars: { 'listType': 'playlist', 'list': getUniquePlaylist(), 'autoplay': 1, 'mute': 1, 'loop': 1, 'playsinline': 1 },
+            events: { 'onReady': (e) => { e.target.setShuffle(true); } }
+        });
+    }
+</script>
+
